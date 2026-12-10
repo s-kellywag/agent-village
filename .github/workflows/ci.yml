@@ -1,0 +1,40 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]   # oldest and newest supported
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history; no test depends on any commit, this just avoids shallow-clone surprises
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e .
+      - run: bash scripts/check-all.sh
+
+  browser:
+    runs-on: ubuntu-latest
+    needs: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e .
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: BROWSER=1 bash scripts/check-all.sh

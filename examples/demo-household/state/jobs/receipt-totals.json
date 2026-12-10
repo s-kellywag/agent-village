@@ -1,0 +1,7 @@
+{
+  "job": "receipt-totals",
+  "lastRun": "2026-12-09",
+  "status": "failed",
+  "message": "the receipts export folder was empty",
+  "maxAgeDays": 2
+}

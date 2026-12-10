@@ -1,0 +1,14 @@
+{
+  "name": "agent-village-browser-tests",
+  "private": true,
+  "description": "Browser checks and screenshots for the rendered village page (optional; the Python tests do not need Node).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test:browser": "node tests/browser/layout.mjs dist",
+    "screenshots": "node scripts/screenshots.mjs dist docs/screenshots"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,90 @@
+# The demo household: six invented agents working for one invented person, Alex Example.
+# Every name, task and date here is made up. Build it with:
+#   python3 -m village --config examples/demo-household/village.yaml build
+version: 1
+title: The Maple Street Household
+human:
+  id: alex                    # tasks whose owner is this id are the human's
+  name: Alex Example
+  cap: {perDay: 3, perWeek: 12}
+timezone: America/New_York    # IANA name; "today" is taken in this zone
+today: 2026-12-10             # pinned so the demo never changes; delete this line for real use
+
+thresholds:
+  overloadedPastDue: 3
+  busyWithinDays: 3
+  waitingWithinDays: 14
+  quietAfterDays: 7
+  overrideMaxAgeDays: 3
+  dataAmberAfterDays: 1
+  dataRedAfterDays: 3
+
+redateCap: 2                  # the third re-date becomes one decision question
+cast: {max: 10, layout: auto}
+taskSource:
+  adapter: local
+  path: tasks.yaml
+policy: ../../templates/policy.yaml
+notify: {adapter: console}
+publicDeny: [Example]         # words that must never reach the public card
+
+agents:
+  - id: ops
+    name: Household Ops
+    role: Coordinates the other agents, the shared calendar and the weekly handoffs
+    publicRole: Keeping the house running
+    charter: agents/ops/CHARTER.md
+    inbox: agents/ops/INBOX.md
+    taskSource: {}
+    schedule: {adapter: cron, spec: "30 5 * * *", job: nightly-runner}
+    look: {kind: person, hair: "#4a2f27", hairStyle: bun, skin: "#e0ac84", outfit: "#3b7dd8", hat: cap, station: {type: noticeboard, accent: "#3b7dd8"}}
+
+  - id: study
+    name: Study Coach
+    role: Plans study sessions, builds practice quizzes and tracks weak topics
+    publicRole: Helping with study
+    charter: agents/study/CHARTER.md
+    inbox: agents/study/INBOX.md
+    taskSource: {}
+    schedule: {adapter: cloud-routine, spec: "weekdays 06:00"}
+    look: {kind: cat, fur: "#d98c4a", outfit: "#8e5cc7", hat: beret, station: {type: library, accent: "#8e5cc7"}}
+
+  - id: money
+    name: Money Steward
+    role: Keeps household totals and savings goals; totals only, never accounts or payments
+    publicRole: Keeping an eye on totals
+    charter: agents/money/CHARTER.md
+    inbox: agents/money/INBOX.md
+    taskSource: {}
+    schedule: {adapter: cron, spec: "0 7 * * *", job: receipt-totals}
+    look: {kind: robot, outfit: "#2f9e6e", hat: none, station: {type: chest, accent: "#2f9e6e"}}
+
+  - id: trips
+    name: Trip Planner
+    role: Researches trips and keeps the packing lists; never books or pays
+    publicRole: Planning trips
+    charter: agents/trips/CHARTER.md
+    inbox: agents/trips/INBOX.md
+    taskSource: {}
+    schedule: {adapter: manual}
+    look: {kind: person, hair: "#e8c15a", hairStyle: pony, skin: "#f1c9a5", outfit: "#e0663f", hat: star, station: {type: signpost, accent: "#e0663f"}}
+
+  - id: home
+    name: Home Projects
+    role: Plans repairs and small projects, with tool lists and step-by-step guides
+    publicRole: Fixing things around the house
+    charter: agents/home/CHARTER.md
+    inbox: agents/home/INBOX.md
+    taskSource: {}
+    schedule: {adapter: github-actions, spec: "0 6 * * 1"}
+    look: {kind: person, hair: "#2b2b2b", hairStyle: short, skin: "#8d5a3b", outfit: "#c9a227", hat: hard, station: {type: workshop, accent: "#c9a227"}}
+
+  - id: garden
+    name: Garden Helper
+    role: Looks after the raised beds and the watering plan (sub-agent of Home Projects)
+    publicRole: Tending the garden
+    charter: agents/garden/CHARTER.md
+    inbox: agents/garden/INBOX.md
+    taskSource: {}
+    parent: home
+    look: {kind: cat, fur: "#8a8f99", outfit: "#5aa05a", hat: bow}

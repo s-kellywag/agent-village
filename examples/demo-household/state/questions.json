@@ -1,0 +1,81 @@
+{
+  "questions": [
+    {
+      "id": "Q-001",
+      "agent": "study",
+      "title": "Which evening for the weekly practice quiz?",
+      "askedOn": "2026-12-09",
+      "due": "2026-12-10",
+      "options": [
+        "Tuesday after dinner",
+        "Thursday after dinner",
+        "Sunday afternoon"
+      ],
+      "recommendation": "Tuesday: it leaves two days to review before the weekend",
+      "links": [
+        "agents/study/INBOX.md"
+      ],
+      "reversible": true,
+      "answeredAt": null,
+      "answer": null,
+      "actedOn": null
+    },
+    {
+      "id": "Q-002",
+      "agent": "money",
+      "title": "Should the grocery total include household supplies?",
+      "askedOn": "2026-12-03",
+      "due": "2026-12-04",
+      "options": [
+        "Include them",
+        "Track them separately"
+      ],
+      "recommendation": "Track them separately so the grocery trend stays comparable",
+      "links": [
+        "agents/money/INBOX.md"
+      ],
+      "reversible": true,
+      "answeredAt": "2026-12-05",
+      "answer": "Separately, please.",
+      "actedOn": null
+    },
+    {
+      "id": "Q-003",
+      "agent": "trips",
+      "title": "Hold the spring cabin shortlist or let it lapse?",
+      "askedOn": "2026-12-05",
+      "due": "2026-12-06",
+      "options": [
+        "Hold it",
+        "Let it lapse"
+      ],
+      "recommendation": "Let it lapse: prices are still falling and nothing is booked",
+      "links": [
+        "agents/trips/INBOX.md"
+      ],
+      "reversible": true,
+      "answeredAt": null,
+      "answer": null,
+      "actedOn": null
+    },
+    {
+      "id": "Q-004",
+      "agent": "ops",
+      "title": "Move the monthly check-in to the first Sunday?",
+      "askedOn": "2026-12-01",
+      "due": "2026-12-02",
+      "options": [
+        "Yes",
+        "Keep the last Sunday"
+      ],
+      "recommendation": "Yes: the first Sunday is free every month this winter",
+      "links": [
+        "agents/ops/INBOX.md"
+      ],
+      "reversible": true,
+      "answeredAt": "2026-12-02",
+      "answer": "Yes, first Sunday.",
+      "actedOn": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1, "title": "Broken fixture", "human": {"id": "pat", "name": "Pat Placeholder"}, "today": "2026-12-10",
+  "taskSource": {"adapter": "local", "path": "tasks.json"},
+  "agents": [
+    {"id": "alpha", "name": "Alpha", "role": "Does alpha things", "publicRole": "Doing things",
+     "charter": "agents/alpha/CHARTER.md", "inbox": "agents/alpha/INBOX.md", "taskSource": {}}
+  ]
+}

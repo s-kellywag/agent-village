@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-09",
+  "note": "Shaped like POST /v1/databases/{id}/query results, trimmed. Invented data; page ids are placeholders.",
+  "results": [
+    {"id": "page-0001", "url": "https://notion.example/page-0001", "last_edited_time": "2026-12-09T10:00:00.000Z",
+     "properties": {"Name": {"type": "title", "title": [{"plain_text": "Plan next week's dinners"}]},
+                    "Agent": {"type": "select", "select": {"name": "chef"}}, "Status": {"type": "status", "status": {"name": "In progress"}},
+                    "Owner": {"type": "select", "select": {"name": "agent"}}, "Due": {"type": "date", "date": {"start": "2026-12-11"}},
+                    "Completed": {"type": "date", "date": null}}},
+    {"id": "page-0002", "url": "https://notion.example/page-0002", "last_edited_time": "2026-12-08T10:00:00.000Z",
+     "properties": {"Name": {"type": "title", "title": [{"plain_text": "Pick a night for the slow-cooker recipe"}]},
+                    "Agent": {"type": "select", "select": {"name": "chef"}}, "Status": {"type": "status", "status": {"name": "Not started"}},
+                    "Owner": {"type": "select", "select": {"name": "sam"}}, "Due": {"type": "date", "date": {"start": "2026-12-12"}},
+                    "Completed": {"type": "date", "date": null}}},
+    {"id": "page-0003", "url": "https://notion.example/page-0003", "last_edited_time": "2026-12-07T10:00:00.000Z",
+     "properties": {"Name": {"type": "title", "title": [{"plain_text": "Merge duplicate list items"}]},
+                    "Agent": {"type": "select", "select": {"name": "shopper"}}, "Status": {"type": "status", "status": {"name": "Done"}},
+                    "Owner": {"type": "select", "select": {"name": "agent"}}, "Due": {"type": "date", "date": {"start": "2026-12-07"}},
+                    "Completed": {"type": "date", "date": {"start": "2026-12-07"}}}},
+    {"id": "page-0004", "url": "https://notion.example/page-0004", "last_edited_time": "2026-12-06T10:00:00.000Z",
+     "properties": {"Name": {"type": "title", "title": [{"plain_text": "Check the pantry stock list"}]},
+                    "Agent": {"type": "select", "select": {"name": "shopper"}}, "Status": {"type": "status", "status": {"name": "Parked"}},
+                    "Owner": {"type": "select", "select": {"name": "agent"}}, "Due": {"type": "date", "date": null},
+                    "Completed": {"type": "date", "date": null}}}
+  ]
+}

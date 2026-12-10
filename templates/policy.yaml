@@ -1,0 +1,32 @@
+# Autonomy policy: what an agent may do without asking the human.
+# Copy into your village, edit the lists, and point `policy:` in village.yaml at it.
+# The runner sample and the agent prompt include this file. Honest limit: nothing here is machine-
+# enforced beyond what the runner checks (re-date cap, claims, inbox receipts); the agent reads it
+# and is expected to follow it, the same way it follows its charter.
+version: 1
+classes:
+  decide-and-log:
+    meaning: Internal and reversible. Decide, record the decision in the agent's own log, do not ask.
+    examples:
+      - where a file lives inside the agent's own folder
+      - fixing a schema or a typo in the agent's own files
+      - re-dating the agent's own task, within the re-date cap
+  do-then-tell:
+    meaning: Visible to the human but reversible. Do it, then report it the same day.
+    examples:
+      - drafts, prep notes and research summaries
+      - calendar blocks that involve only the human
+      - tidying the human's task list inside their cap (never deleting)
+  ask-first:
+    meaning: Prepare the draft or plan, file a question with a recommendation, and never act.
+    examples:
+      - any message to another person
+      - anything public
+      - spending, paying, booking or subscribing
+      - deleting anything (archive instead)
+      - submitting a form on the human's account
+      - a new kind of scheduled job, or a change to these rules
+silence:
+  enabled: true           # the "3-day rule": an unanswered question may proceed with its recommendation
+  days: 3                 # mirrors thresholds.silenceDays in village.yaml
+  reversibleOnly: true    # never for anything in ask-first

@@ -1,0 +1,6 @@
+{"agent": "ops", "at": "2026-12-10", "when": "start"}
+{"agent": "money", "at": "2026-12-09", "when": "finish"}
+{"agent": "trips", "at": "2026-12-07", "when": "start"}
+{"agent": "home", "at": "2026-12-09", "when": "start"}
+{"agent": "study", "at": "2026-12-08", "when": "finish"}
+{"agent": "garden", "at": "2026-12-08", "when": "start"}

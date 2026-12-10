@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Issue-tracker village (recorded GitHub Issues)",
+  "human": {"id": "maintainer", "name": "Morgan Maintainer"},
+  "timezone": "Europe/Berlin",
+  "today": "2026-12-10",
+  "taskSource": {"adapter": "github-issues", "repo": "example-org/example-repo", "fixture": "recorded-issues.json"},
+  "charterGlob": "agents/*/CHARTER.md",
+  "agents": [
+    {"id": "triage", "name": "Issue Triage", "role": "Labels and routes new issues", "publicRole": "Sorting new issues",
+     "charter": "agents/triage/CHARTER.md", "inbox": "agents/triage/INBOX.md", "taskSource": {},
+     "schedule": {"adapter": "github-actions", "spec": "0 * * * *"},
+     "look": {"kind": "robot", "outfit": "#3b7dd8", "station": {"type": "mailbox", "accent": "#3b7dd8"}}},
+    {"id": "docs", "name": "Docs Writer", "role": "Keeps the docs in step with merged changes", "publicRole": "Writing docs",
+     "charter": "agents/docs/CHARTER.md", "inbox": "agents/docs/INBOX.md", "taskSource": {},
+     "look": {"kind": "cat", "fur": "#d98c4a", "outfit": "#8e5cc7", "station": {"type": "desk"}}}
+  ]
+}

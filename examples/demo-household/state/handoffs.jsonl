@@ -1,0 +1,6 @@
+{"date": "2026-12-07", "type": "handoff", "from": "money", "to": "ops", "inbox": "agents/ops/INBOX.md", "title": "Utility totals are late; can ops nudge the meter-reading reminder?"}
+{"date": "2026-12-08", "type": "handoff", "from": "home", "to": "garden", "inbox": "agents/garden/INBOX.md", "title": "Welcome: the raised-bed plan is yours once Alex approves your charter"}
+{"date": "2026-12-09", "type": "question", "from": "study", "to": "alex", "ref": "Q-001", "title": "Which evening for the weekly practice quiz?"}
+{"date": "2026-12-09", "type": "handoff", "from": "ops", "to": "study", "inbox": "agents/study/INBOX.md", "title": "The school timetable changed on Wednesdays; check the quiz evening"}
+{"date": "2026-12-10", "type": "task", "from": "ops", "to": "alex", "title": "Approve the new chore rota"}
+{"date": "2026-12-10", "type": "payload", "from": "money", "to": "page", "title": "Monthly totals card text"}

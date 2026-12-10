@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-village"
+version = "0.1.0"
+description = "Coordination checks and a pixel-village status page for a household of AI agents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=5.4"]
+
+[project.scripts]
+village = "village.cli:main"
+
+[tool.setuptools]
+packages = ["village", "village.adapters"]
+
+[tool.setuptools.package-data]
+village = ["template/*.html"]

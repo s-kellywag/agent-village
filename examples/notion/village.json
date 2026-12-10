@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Kitchen village (recorded Notion database, experimental)",
+  "human": {"id": "sam", "name": "Sam Sample"},
+  "timezone": "America/Chicago",
+  "today": "2026-12-10",
+  "taskSource": {
+    "adapter": "notion", "database": "YOUR-DATABASE-ID", "tokenEnv": "NOTION_TOKEN", "fixture": "recorded-query.json",
+    "properties": {"title": "Name", "agent": "Agent", "status": "Status", "owner": "Owner", "due": "Due", "completedAt": "Completed"},
+    "statusMap": {"Not started": "todo", "Parked": "waiting"}
+  },
+  "agents": [
+    {"id": "chef", "name": "Meal Planner", "role": "Plans the week's meals", "publicRole": "Planning meals",
+     "charter": "agents/chef/CHARTER.md", "inbox": "agents/chef/INBOX.md", "taskSource": {},
+     "look": {"kind": "person", "hair": "#4a2f27", "outfit": "#e0663f", "hat": "beanie", "station": {"type": "desk"}}},
+    {"id": "shopper", "name": "List Keeper", "role": "Keeps the shopping list", "publicRole": "Keeping the list",
+     "charter": "agents/shopper/CHARTER.md", "inbox": "agents/shopper/INBOX.md", "taskSource": {},
+     "look": {"kind": "cat", "fur": "#8a8f99", "outfit": "#2f9e6e", "station": {"type": "noticeboard"}}}
+  ]
+}

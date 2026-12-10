@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Village question register",
+  "description": "Every question an agent puts to the human. Checked by `village questions lint` (village/questions.py), which enforces the same rules without needing a JSON Schema library.",
+  "type": "object",
+  "required": ["questions"],
+  "additionalProperties": false,
+  "properties": {
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "agent", "title", "askedOn", "due", "options", "recommendation", "links", "reversible"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "agent": {"type": "string", "description": "the asking agent's id"},
+          "title": {"type": "string", "minLength": 1},
+          "askedOn": {"type": "string", "format": "date"},
+          "due": {"type": "string", "format": "date", "description": "when the human should answer; tomorrow by default"},
+          "options": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+          "recommendation": {"type": "string", "minLength": 1},
+          "links": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "reversible": {"type": "boolean", "description": "true lets the silence rule proceed with the recommendation"},
+          "answeredAt": {"type": ["string", "null"], "format": "date"},
+          "answer": {"type": ["string", "null"]},
+          "actedOn": {"type": ["string", "null"], "format": "date", "description": "set by the agent that acted on the answer"}
+        }
+      }
+    }
+  }
+}

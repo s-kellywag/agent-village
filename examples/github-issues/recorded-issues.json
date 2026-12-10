@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-10",
+  "note": "Shaped like GET /repos/{owner}/{repo}/issues?state=all, trimmed to the fields the adapter reads. Invented data.",
+  "issues": [
+    {"number": 11, "title": "Label the backlog of unlabeled issues", "state": "open", "labels": [{"name": "agent:triage"}, {"name": "status:doing"}],
+     "milestone": null, "closed_at": null, "updated_at": "2026-12-10T08:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/11"},
+    {"number": 12, "title": "Decide whether to close stale feature requests", "state": "open", "labels": [{"name": "agent:triage"}, {"name": "owner:maintainer"}, {"name": "due:2026-12-11"}],
+     "milestone": null, "closed_at": null, "updated_at": "2026-12-09T08:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/12"},
+    {"number": 13, "title": "Route the crash report to the right area", "state": "closed", "state_reason": "completed", "labels": [{"name": "agent:triage"}],
+     "milestone": null, "closed_at": "2026-12-08T17:00:00Z", "updated_at": "2026-12-08T17:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/13"},
+    {"number": 14, "title": "Rewrite the install page for the new installer", "state": "open", "labels": [{"name": "agent:docs"}],
+     "milestone": {"due_on": "2026-12-20T00:00:00Z"}, "closed_at": null, "updated_at": "2026-12-01T08:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/14"},
+    {"number": 15, "title": "Document the old plugin API", "state": "closed", "state_reason": "not_planned", "labels": [{"name": "agent:docs"}],
+     "milestone": null, "closed_at": "2026-11-20T10:00:00Z", "updated_at": "2026-11-20T10:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/15"},
+    {"number": 16, "title": "Fix typo in the README", "state": "closed", "state_reason": "completed", "labels": [{"name": "agent:docs"}],
+     "milestone": null, "closed_at": "2026-11-25T10:00:00Z", "updated_at": "2026-11-25T10:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/16"},
+    {"number": 17, "title": "An issue no agent owns", "state": "open", "labels": [{"name": "bug"}],
+     "milestone": null, "closed_at": null, "updated_at": "2026-12-02T10:00:00Z", "html_url": "https://github.example/example-org/example-repo/issues/17"},
+    {"number": 18, "title": "A pull request (skipped)", "state": "open", "labels": [{"name": "agent:docs"}], "pull_request": {},
+     "milestone": null, "closed_at": null, "updated_at": "2026-12-02T10:00:00Z", "html_url": "https://github.example/example-org/example-repo/pull/18"}
+  ]
+}

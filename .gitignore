@@ -1,0 +1,13 @@
+# build output is never committed: `village build` makes it
+dist/
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.venv/
+.env
+# runtime state written by a real village (the demo's state/ files are committed sample data)
+state/claims/
+state/notifications.jsonl
+.DS_Store
