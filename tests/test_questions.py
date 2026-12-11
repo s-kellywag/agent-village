@@ -67,6 +67,8 @@ class UnreadTests(unittest.TestCase):
         self.assertIn("answered-unread: 2", lines)
         self.assertIn("NOT reversible", lines)
         self.assertIn("may proceed", lines)
+        self.assertIn("open: 3", lines)
+        self.assertIn("open-fresh waiting", lines)  # every open question is listed, not only the silent ones
 
     def test_empty(self):
         self.assertIn("answered-unread: 0", q.report_lines(q.unread([], TODAY, 3, 3), TODAY)[0])

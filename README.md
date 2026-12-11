@@ -25,7 +25,8 @@ agents: you describe them in one config file. A made-up demo household ships wit
 
 ```bash
 git clone <this repo> agent-village && cd agent-village
-python3 -m pip install -e .            # Python 3.10+; the only dependency is PyYAML
+python3 -m venv .venv && source .venv/bin/activate   # needs Python 3.10+; macOS ships 3.9, so there use python3.12 -m venv .venv
+python3 -m pip install -e .            # the only dependency is PyYAML
 python3 -m village --config examples/demo-household/village.yaml build
 open dist/village.html                 # or xdg-open / start; it is a single static file
 ```

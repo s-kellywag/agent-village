@@ -102,8 +102,12 @@ def report_lines(res, today):
         lines.append(f"  [{q['agent']}] {q['id']} answered {str(q['answeredAt'])[:10]} ({age}d ago){flag}: {q['title'][:90]}")
         lines.append(f"    answer: {str(q.get('answer', ''))[:110]}")
     lines.append(f"open: {len(res['open'])}")
-    for q in res["silent"]:
-        what = ("may proceed with the recommendation (reversible)" if q.get("reversible")
-                else "NOT reversible: chase the answer, do not proceed")
-        lines.append(f"  [{q['agent']}] {q['id']} unanswered since {q['due']}: {what}: {q['recommendation'][:80]}")
+    for q in res["open"]:
+        if q in res["silent"]:
+            what = ("may proceed with the recommendation (reversible)" if q.get("reversible")
+                    else "NOT reversible: chase the answer, do not proceed")
+            lines.append(f"  [{q['agent']}] {q['id']} unanswered since {q['due']}: {what}: {q['recommendation'][:80]}")
+        else:
+            due = f"due {q['due']}" if q.get("due") else "no due date"
+            lines.append(f"  [{q['agent']}] {q['id']} waiting, {due}: {q['title'][:90]}")
     return lines
