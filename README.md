@@ -1,5 +1,7 @@
 # Agent Village
 
+> **About this repo:** a de-identified, generally adoptable version of a system of agents its author runs every day. Real agents, people, tasks and private notes are replaced with an invented demo household, and everything specific to one household now lives in one config file so anyone can adopt it.
+
 A small kit for running a household of AI agents the way you would run a small team: each agent has a
 written **charter**, an **inbox** other agents write to, and tasks in a **task source** you already use.
 A set of tested **coordination checks** catches the ways such a setup quietly breaks, and a **status
